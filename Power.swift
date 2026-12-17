@@ -13,6 +13,10 @@ enum Language: String {
     }
 }
 
+enum MenuDisplay: String {
+    case automatic, load, battery, input
+}
+
 func value(_ w: Double?) -> String {
     w.map { String(format: "%.1f", abs($0)) } ?? "—"
 }
@@ -29,10 +33,21 @@ struct Sample {
         return battery < 0 ? l("电池放电", "Discharging") : l("电池净充电", "Net charge")
     }
 
-    func menuText(_ l: Language) -> String {
+    func menuText(_ l: Language, display: MenuDisplay = .automatic) -> String {
         let usage = l("耗 ", "Load ") + value(load) + " W"
-        guard plugged == true, let battery, abs(battery) >= 0.05 else { return usage }
-        return (battery < 0 ? l("放 ", "−") : l("充 ", "+")) + value(battery) + "  " + usage
+        let active = battery.map { abs($0) >= 0.05 } ?? false
+        func batteryReading() -> String {
+            guard let battery, active else { return l("电池 ", "Battery ") + value(battery) }
+            return (battery < 0 ? l("放 ", "−") : l("充 ", "+")) + value(battery)
+        }
+        switch display {
+        case .automatic:
+            guard plugged == true, active else { return usage }
+            return batteryReading() + "  " + usage
+        case .load: return usage
+        case .battery: return batteryReading() + " W"
+        case .input: return l("输入 ", "Input ") + value(input) + " W"
+        }
     }
 
     init(_ props: [String: Any]) {

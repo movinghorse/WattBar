@@ -47,9 +47,17 @@ final class Updates: ObservableObject {
 struct PreferencesMenu: View {
     @ObservedObject var updates: Updates
     @Binding var language: Language
+    @AppStorage("menuDisplay") private var menuDisplay = MenuDisplay.automatic
 
     var body: some View {
         Menu {
+            Picker(language("菜单栏显示", "Menu bar display"), selection: $menuDisplay) {
+                Text(language("自动", "Automatic")).tag(MenuDisplay.automatic)
+                Text(language("整机耗电", "System load")).tag(MenuDisplay.load)
+                Text(language("电池净功率", "Net battery power")).tag(MenuDisplay.battery)
+                Text(language("电源输入", "Power input")).tag(MenuDisplay.input)
+            }.pickerStyle(.menu)
+            Divider()
             Picker(language("语言", "Language"), selection: $language) {
                 Text(language("跟随系统", "System default")).tag(Language.system)
                 Text("简体中文").tag(Language.chinese)
@@ -76,9 +84,9 @@ struct PreferencesMenu: View {
             Link(language("查看发布记录", "View releases"), destination: URL(string: "https://github.com/movinghorse/WattBar/releases")!)
         } label: {
             Image(systemName: "gearshape")
-                .accessibilityLabel(language("语言与更新", "Language and updates"))
+                .accessibilityLabel(language("设置与更新", "Settings and updates"))
         }
         .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-        .help(language("语言与更新", "Language and updates"))
+        .help(language("设置与更新", "Settings and updates"))
     }
 }

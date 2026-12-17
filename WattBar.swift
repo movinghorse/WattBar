@@ -64,6 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 struct WattBar: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @AppStorage("language") private var language = Language.system
+    @AppStorage("menuDisplay") private var menuDisplay = MenuDisplay.automatic
     @StateObject private var meter = Meter()
     init() {
         #if SELF_TEST
@@ -82,6 +83,17 @@ struct WattBar: App {
             precondition(meter.history.count >= 4)
             let charging = Sample(["ExternalConnected": true, "PowerTelemetryData": ["SystemLoad": 12000, "SystemPowerIn": 35000]])
             precondition(charging.battery == 23 && charging.status(.chinese) == "电池净充电")
+            precondition(charging.menuText(.chinese) == "充 23.0  耗 12.0 W")
+            precondition(low.menuText(.english) == "−5.0  Load 65.0 W")
+            precondition(off.menuText(.english) == "Load 12.5 W")
+            precondition(charging.menuText(.english, display: .load) == "Load 12.0 W")
+            precondition(charging.menuText(.english, display: .battery) == "+23.0 W")
+            precondition(off.menuText(.chinese, display: .battery) == "放 12.5 W")
+            precondition(idle.menuText(.english, display: .battery) == "Battery 0.0 W")
+            precondition(charging.menuText(.chinese, display: .input) == "输入 35.0 W")
+            precondition(off.menuText(.english, display: .input) == "Input 0.0 W")
+            precondition(Sample([:]).menuText(.english, display: .battery) == "Battery — W")
+            precondition(Sample([:]).menuText(.chinese, display: .input) == "输入 — W")
             let fallback = Sample(["ExternalConnected": false, "Voltage": 12000, "InstantAmperage": -1000])
             precondition(fallback.battery == -12 && fallback.load == 12)
             precondition(charging.status(.english) == "Net charge" && low.status(.english) == "Discharging")
@@ -105,7 +117,7 @@ struct WattBar: App {
             Panel(meter: meter, inMenu: true).environmentObject(delegate)
         } label: {
             let s = meter.now
-            Text(s.menuText(language)).monospacedDigit()
+            Text(s.menuText(language, display: menuDisplay)).monospacedDigit()
         }.menuBarExtraStyle(.window)
     }
 }

@@ -1,6 +1,6 @@
 cask "wattbar" do
-  version "1.3.0"
-  sha256 "a1d141c565ad10a7bd5256171896af50b4c38607dedcf9658ea311ae2ba68b87"
+  version "1.4.0"
+  sha256 "b9c79c3a64b39aac39a834890e7e6a7f5ece502254b3304e2471b2ad54357b72"
 
   url "https://github.com/movinghorse/WattBar/releases/download/v#{version}/WattBar-#{version}-arm64.zip"
   name "WattBar"

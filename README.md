@@ -35,10 +35,10 @@ open -a WattBar
 
 ### 手动下载
 
-从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.3.0 为例，在下载目录执行：
+从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.4.0 为例，在下载目录执行：
 
 ```sh
-shasum -a 256 -c WattBar-1.3.0-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.4.0-arm64.zip.sha256
 ```
 
 校验通过后解压，将 WattBar.app 拖进「应用程序」。
@@ -62,6 +62,8 @@ open .build/WattBar.app
 - **电源输入**：电脑端收到的功率，不包含适配器的转换损耗。
 - **整机耗电**：电脑运行消耗的功率。蓝线表示耗电，绿色曲线表示电池净功率。
 - **电池净功率**：优先用输入减去整机耗电，正值充电，负值放电。菜单栏的「充」「放」显示绝对值。各项单独四舍五入，可能相差 0.1 W。
+
+在齿轮菜单的「菜单栏显示」中，默认的「自动」模式显示整机耗电，接电且电池正在充放电时还会显示电池净功率。要节省空间，可以只显示整机耗电、电池净功率或电源输入。拔掉电源后，电源输入显示 0.0 W。选择会保留，面板仍显示全部读数。
 
 收起窗口后继续监控，点 Dock 图标可重开；退出应用停止采样。
 

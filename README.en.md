@@ -35,10 +35,10 @@ Update with `brew upgrade --cask movinghorse/wattbar/wattbar`. Remove with `brew
 
 ### Manual download
 
-Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.3.0, run this in the download directory:
+Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.4.0, run this in the download directory:
 
 ```sh
-shasum -a 256 -c WattBar-1.3.0-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.4.0-arm64.zip.sha256
 ```
 
 After verification, unzip the archive and drag WattBar.app into Applications.
@@ -66,6 +66,8 @@ open .build/WattBar.app
 | System load | System load, shown in blue |
 | Net charge / Discharging | Battery power in green: positive for charging, negative for discharging |
 | Battery idle | No measurable net battery flow |
+
+Under **Gear → Menu bar display**, Automatic shows system load and adds net battery power when plugged in and charging or discharging. To save space, choose System load, Net battery power or Power input. Power input reads 0.0 W when unplugged. WattBar remembers your choice and keeps all readings in the panel.
 
 Net battery power is normally input minus system load. Values are rounded separately, so they may differ by 0.1 W. The menu bar shows absolute values with + (charging) or − (discharging) in English.
 
