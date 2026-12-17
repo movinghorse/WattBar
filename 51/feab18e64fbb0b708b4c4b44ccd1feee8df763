@@ -1,0 +1,36 @@
+WattBar.swift
+  s_8aaaa987941856::t_50b56d52451995 67,86-96,120
+README.md
+  s_8aaaa987941856::t_4981b6b32ebf17 66-67
+  s_8aaaa987941856::t_2fd0d733871427 38,41
+Info.plist
+  s_8aaaa987941856::t_fe65e30f3a52bf 9-10
+README.en.md
+  s_8aaaa987941856::t_4981b6b32ebf17 70-71
+  s_8aaaa987941856::t_2fd0d733871427 38,41
+CHANGELOG.md
+  s_8aaaa987941856::t_fe65e30f3a52bf 3
+  s_8aaaa987941856::t_4981b6b32ebf17 4-6
+Casks/wattbar.rb
+  s_8aaaa987941856::t_4cd41bb2e571ea 2-3
+Power.swift
+  s_8aaaa987941856::t_50b56d52451995 16-19,36,38-50
+Updates.swift
+  s_8aaaa987941856::t_50b56d52451995 50,54-60,87,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "51feab18e64fbb0b708b4c4b44ccd1feee8df763",
+  "prompts": {},
+  "sessions": {
+    "s_8aaaa987941856": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2845e-c24d-79d3-94c9-db6b56c229ab",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
