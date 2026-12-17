@@ -1,0 +1,43 @@
+build.sh
+  s_1d65269fb5e985::t_dec5cd5cc7824c 6-9,18-20,25
+Updates.swift
+  s_1d65269fb5e985::t_9aa7161695f649 1-84
+Casks/wattbar.rb
+  s_1d65269fb5e985::t_2c17c5fbf6a939 2-3
+CHANGELOG.md
+  s_1d65269fb5e985::t_2c17c5fbf6a939 3-8
+README.md
+  s_1d65269fb5e985::t_d34c0239b8b1b2 18-22,38,41,50,72
+test.sh
+  s_1d65269fb5e985::t_dec5cd5cc7824c 6-12,15
+sign-release.sh
+  s_1d65269fb5e985::t_dec5cd5cc7824c 1-19
+Power.swift
+  s_1d65269fb5e985::t_9aa7161695f649 4-15,26-29,32-33,35
+CONTRIBUTING.md
+  s_1d65269fb5e985::t_2c17c5fbf6a939 8-13
+Info.plist
+  s_1d65269fb5e985::t_dec5cd5cc7824c 9-18
+WattBar.swift
+  s_1d65269fb5e985::t_a22330dd98b8ec 25,29,38,45,66,78,84,87-91,97,108,115,125,127,131-133,137,139-140,143,146,149,155,161-162,165,171,173-176,179
+sparkle.sh
+  s_1d65269fb5e985::t_dec5cd5cc7824c 1-15
+README.en.md
+  s_1d65269fb5e985::t_28519ed3084402 18-22,38,41,50,64-68,70,72,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bfe575201eaab723c303165275ae74fd3dd59ddb",
+  "prompts": {},
+  "sessions": {
+    "s_1d65269fb5e985": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f69e5-e855-7d02-9eb6-e11acca81c3d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
