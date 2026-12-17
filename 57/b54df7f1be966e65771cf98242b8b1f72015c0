@@ -1,0 +1,19 @@
+Casks/wattbar.rb
+  s_1d65269fb5e985::t_eaa08eec8f061d 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "57b54df7f1be966e65771cf98242b8b1f72015c0",
+  "prompts": {},
+  "sessions": {
+    "s_1d65269fb5e985": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f69e5-e855-7d02-9eb6-e11acca81c3d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
