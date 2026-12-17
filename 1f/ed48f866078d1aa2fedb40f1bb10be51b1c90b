@@ -1,0 +1,56 @@
+test.sh
+  s_1d65269fb5e985::t_bc7f290ab5e5c7 1-11
+Power.swift
+  s_1d65269fb5e985::t_bc7f290ab5e5c7 4-7,60
+  s_1d65269fb5e985::t_c75cf72ba11388 1-3
+  s_1d65269fb5e985::t_e12371373d4b93 8-10,57-59
+CHANGELOG.md
+  s_1d65269fb5e985::t_a6af9ae4226796 1-4,6-8
+  s_1d65269fb5e985::t_dc19cdd132d8df 5
+LICENSE
+  s_1d65269fb5e985::t_dc19cdd132d8df 1-21
+CONTRIBUTING.md
+  s_1d65269fb5e985::t_a6af9ae4226796 1-7
+SECURITY.md
+  s_1d65269fb5e985::t_a6af9ae4226796 1-7
+WattBar.swift
+  s_1d65269fb5e985::t_bc7f290ab5e5c7 8-86
+  s_1d65269fb5e985::t_fb1b1a61a2fcb7 5-7
+  s_1d65269fb5e985::t_e255f6ff2076ca 87-89
+.gitignore
+  s_1d65269fb5e985::t_bc7f290ab5e5c7 1-11
+Info.plist
+  s_1d65269fb5e985::t_d5470f53f995e7 8-10
+  s_1d65269fb5e985::t_2454b5e7c4fbe4 5-7
+  s_1d65269fb5e985::t_faff17938ebf62 11-12
+  s_1d65269fb5e985::t_b827b524f1773c 1-4
+build.sh
+  s_1d65269fb5e985::t_dc19cdd132d8df 18
+  s_1d65269fb5e985::t_d5470f53f995e7 15
+  s_1d65269fb5e985::t_bc7f290ab5e5c7 4-14,16,19-20
+  s_1d65269fb5e985::t_0b8ecf055ef5b4 1-3
+  s_1d65269fb5e985::t_978700ae472286 17
+README.md
+  s_1d65269fb5e985::t_a6af9ae4226796 1-51
+  s_1d65269fb5e985::t_dc19cdd132d8df 52
+package.sh
+  s_1d65269fb5e985::t_d5470f53f995e7 1-12
+.github/workflows/check.yml
+  s_1d65269fb5e985::t_d5470f53f995e7 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1fed48f866078d1aa2fedb40f1bb10be51b1c90b",
+  "prompts": {},
+  "sessions": {
+    "s_1d65269fb5e985": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f69e5-e855-7d02-9eb6-e11acca81c3d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
