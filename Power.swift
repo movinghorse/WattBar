@@ -1,6 +1,18 @@
 import Foundation
 import IOKit
 
+enum Language: String {
+    case system, chinese, english
+
+    func usesChinese(_ preferred: String) -> Bool {
+        self == .chinese || (self == .system && preferred.lowercased().hasPrefix("zh"))
+    }
+
+    func callAsFunction(_ zh: String, _ en: String) -> String {
+        usesChinese(Locale.preferredLanguages.first ?? "en") ? zh : en
+    }
+}
+
 func value(_ w: Double?) -> String {
     w.map { String(format: "%.1f", abs($0)) } ?? "—"
 }
@@ -11,16 +23,16 @@ struct Sample {
     let percent: Int?
     let plugged: Bool?
 
-    var status: String {
-        guard let battery else { return "电池功率" }
-        if abs(battery) < 0.05 { return "未充放电" }
-        return battery < 0 ? "电池放电" : "电池净充电"
+    func status(_ l: Language) -> String {
+        guard let battery else { return l("电池功率", "Battery") }
+        if abs(battery) < 0.05 { return l("未充放电", "Battery idle") }
+        return battery < 0 ? l("电池放电", "Discharging") : l("电池净充电", "Net charge")
     }
 
-    var menuText: String {
-        let usage = "耗 " + value(load) + " W"
+    func menuText(_ l: Language) -> String {
+        let usage = l("耗 ", "Load ") + value(load) + " W"
         guard plugged == true, let battery, abs(battery) >= 0.05 else { return usage }
-        return (battery < 0 ? "放 " : "充 ") + value(battery) + "  " + usage
+        return (battery < 0 ? l("放 ", "−") : l("充 ", "+")) + value(battery) + "  " + usage
     }
 
     init(_ props: [String: Any]) {

@@ -22,9 +22,11 @@ final class Meter: ObservableObject {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
+    let updates = Updates()
     var openPanel: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        updates.start()
         NSApp.setActivationPolicy(.regular)
         if let url = Bundle.main.url(forResource: "WattBar", withExtension: "icns"),
            let icon = NSImage(contentsOf: url) {
@@ -33,14 +35,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         #if WINDOW_CHECK
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))
-            guard let window = NSApp.windows.first(where: { $0.title.contains("实时功率") && $0.isVisible }) else { exit(2) }
+            guard let window = NSApp.windows.first(where: { $0.title.contains("WattBar") && $0.isVisible }) else { exit(2) }
             window.performClose(nil)
             try? await Task.sleep(for: .seconds(2))
             guard !window.isVisible, NSApp.activationPolicy() == .regular else { exit(3) }
             print("Closed, still running")
             _ = applicationShouldHandleReopen(NSApp, hasVisibleWindows: false)
             try? await Task.sleep(for: .seconds(1))
-            guard NSApp.windows.contains(where: { $0.isVisible && $0.title.contains("实时功率") }) else { exit(4) }
+            guard NSApp.windows.contains(where: { $0.isVisible && $0.title.contains("WattBar") }) else { exit(4) }
             print("Reopened")
             exit(0)
         }
@@ -61,6 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 @main
 struct WattBar: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @AppStorage("language") private var language = Language.system
     @StateObject private var meter = Meter()
     init() {
         #if SELF_TEST
@@ -72,21 +75,26 @@ struct WattBar: App {
             let low = Sample(["ExternalConnected": true, "PowerTelemetryData": ["SystemLoad": 65000, "SystemPowerIn": 60000]])
             precondition(low.battery == -5 && Sample([:]).load == nil && Sample([:]).battery == nil)
             let idle = Sample(["ExternalConnected": true, "PowerTelemetryData": ["SystemLoad": 12500, "SystemPowerIn": 12500]])
-            precondition(idle.status == "未充放电")
+            precondition(idle.status(.chinese) == "未充放电")
             let meter = Meter()
             RunLoop.main.run(until: Date().addingTimeInterval(3.5))
             print("Sample offsets:", meter.history.map { $0.date.timeIntervalSince(meter.history[0].date) })
             precondition(meter.history.count >= 4)
             let charging = Sample(["ExternalConnected": true, "PowerTelemetryData": ["SystemLoad": 12000, "SystemPowerIn": 35000]])
-            precondition(charging.battery == 23 && charging.status == "电池净充电")
+            precondition(charging.battery == 23 && charging.status(.chinese) == "电池净充电")
             let fallback = Sample(["ExternalConnected": false, "Voltage": 12000, "InstantAmperage": -1000])
             precondition(fallback.battery == -12 && fallback.load == 12)
+            precondition(charging.status(.english) == "Net charge" && low.status(.english) == "Discharging")
+            precondition(idle.status(.english) == "Battery idle" && low.menuText(.english).contains("Load"))
+            precondition(Language.system.usesChinese("zh-Hans") && !Language.system.usesChinese("en-US"))
+            precondition(Updates.isManaged(path: "/Applications/WattBar.app", exists: { _ in true }))
+            precondition(!Updates.isManaged(path: "/Applications/WattBar.app", exists: { _ in false }))
             exit(0)
         }
         #endif
     }
     var body: some Scene {
-        Window("WattBar · 实时功率", id: "power") {
+        Window(language("WattBar · 实时功率", "WattBar · Live Power"), id: "power") {
             Panel(meter: meter)
                 .environmentObject(delegate)
                 .onAppear { NSApp.activate(ignoringOtherApps: true) }
@@ -97,13 +105,14 @@ struct WattBar: App {
             Panel(meter: meter, inMenu: true).environmentObject(delegate)
         } label: {
             let s = meter.now
-            Text(s.menuText).monospacedDigit()
+            Text(s.menuText(language)).monospacedDigit()
         }.menuBarExtraStyle(.window)
     }
 }
 
 struct Panel: View {
     @ObservedObject var meter: Meter
+    @AppStorage("language") private var l = Language.system
     var inMenu = false
     @Environment(\.openWindow) private var openWindow
     @EnvironmentObject private var delegate: AppDelegate
@@ -113,60 +122,61 @@ struct Panel: View {
             HStack {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 28, height: 28)
                 Text("WattBar").font(.headline)
+                PreferencesMenu(updates: delegate.updates, language: $l)
                 Spacer()
-                Text(s.plugged == true ? "外接电源" : s.plugged == false ? "电池供电" : "暂无数据")
+                Text(s.plugged == true ? l("外接电源", "Plugged in") : s.plugged == false ? l("电池供电", "On battery") : l("暂无数据", "Unavailable"))
                 if let p = s.percent { Text(String(p) + "%").bold() }
             }
             HStack {
-                metric("电源输入", s.input, .primary)
-                metric("整机耗电", s.load, .blue)
-                metric(s.status, s.battery, .mint)
+                metric(l("电源输入", "Input"), s.input, .primary)
+                metric(l("整机耗电", "System load"), s.load, .blue)
+                metric(s.status(l), s.battery, .mint)
             }
             Divider()
             HStack {
-                Text("最近 60 秒 · W").font(.caption).foregroundStyle(.secondary)
+                Text(l("最近 60 秒 · W", "Last 60 s · W")).font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Text("● 耗电").foregroundStyle(.blue)
-                Text("● 电池净功率").foregroundStyle(.mint)
+                Text(l("● 耗电", "● Load")).foregroundStyle(.blue)
+                Text(l("● 电池净功率", "● Net battery")).foregroundStyle(.mint)
             }.font(.caption)
             Chart {
-                RuleMark(y: .value("零", 0)).foregroundStyle(.secondary.opacity(0.4))
+                RuleMark(y: .value(l("零", "Zero"), 0)).foregroundStyle(.secondary.opacity(0.4))
                 ForEach(meter.history, id: \.date) { item in
                     if let w = item.load {
-                        LineMark(x: .value("时间", item.date), y: .value("耗电", w), series: .value("曲线", "load")).foregroundStyle(.blue)
+                        LineMark(x: .value(l("时间", "Time"), item.date), y: .value(l("耗电", "Load"), w), series: .value(l("曲线", "Series"), "load")).foregroundStyle(.blue)
                     }
                     if let w = item.battery {
-                        LineMark(x: .value("时间", item.date), y: .value("净功率", w), series: .value("曲线", "battery")).foregroundStyle(.mint)
+                        LineMark(x: .value(l("时间", "Time"), item.date), y: .value(l("净功率", "Net battery"), w), series: .value(l("曲线", "Series"), "battery")).foregroundStyle(.mint)
                     }
                 }
             }.chartXScale(domain: s.date.addingTimeInterval(-60)...s.date)
                 .chartXAxis(.hidden).frame(height: 105)
             HStack {
-                Text("电池曲线：正值充电，负值放电")
+                Text(l("电池曲线：正值充电，负值放电", "Battery: + charging, − discharging"))
                 Spacer()
                 Text(s.date, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute().second()).monospacedDigit()
             }.font(.caption).foregroundStyle(.secondary)
             Divider()
             HStack {
-                if let limit = s.limit { Text("协商功率 " + String(Int(limit)) + " W ·") }
-                Text("每秒刷新")
+                if let limit = s.limit { Text(l("协商功率 ", "Adapter ") + String(Int(limit)) + " W ·") }
+                Text(l("每秒刷新", "1 s"))
                 Spacer()
                 if inMenu {
-                    Button("打开窗口") {
+                    Button(l("打开窗口", "Open window")) {
                         openWindow(id: "power")
                         NSApp.activate(ignoringOtherApps: true)
                     }
                 }
                 if inMenu {
-                    Button("退出") { NSApp.terminate(nil) }
+                    Button(l("退出", "Quit")) { NSApp.terminate(nil) }
                 } else {
-                    Button("收起窗口") { NSApp.hide(nil) }
-                        .help("保留 Dock 图标和菜单栏监控，点击 Dock 图标重新打开")
-                    Button("退出") { NSApp.terminate(nil) }
-                        .help("停止监控并退出 WattBar")
+                    Button(l("收起窗口", "Hide")) { NSApp.hide(nil) }
+                        .help(l("保留 Dock 图标和菜单栏监控，点击 Dock 图标重新打开", "Keep monitoring. Click the Dock icon to reopen."))
+                    Button(l("退出", "Quit")) { NSApp.terminate(nil) }
+                        .help(l("停止监控并退出 WattBar", "Stop monitoring and quit WattBar"))
                 }
             }.font(.caption).foregroundStyle(.secondary)
-        }.padding(18).frame(width: 360)
+        }.padding(18).frame(width: 388)
         .onAppear {
             guard !inMenu else { return }
             delegate.openPanel = { [openWindow] in

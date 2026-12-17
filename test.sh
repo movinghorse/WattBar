@@ -3,9 +3,15 @@ set -eu
 cd "$(dirname "$0")"
 mkdir -p .build
 export MACOSX_DEPLOYMENT_TARGET=14.0
-swiftc -swift-version 5 -D SELF_TEST -module-cache-path .build/modules -parse-as-library Power.swift WattBar.swift -o .build/tests
+sh sparkle.sh
+compile() {
+    swiftc -swift-version 5 -module-cache-path .build/modules -parse-as-library \
+        -F .build/Sparkle -framework Sparkle -Xlinker -rpath -Xlinker '@executable_path/Sparkle' \
+        Power.swift Updates.swift WattBar.swift "$@"
+}
+compile -D SELF_TEST -o .build/tests
 .build/tests --check
 if [ "${1:-}" = "--window" ]; then
-    swiftc -swift-version 5 -D WINDOW_CHECK -module-cache-path .build/modules -parse-as-library Power.swift WattBar.swift -o .build/window-tests
+    compile -D WINDOW_CHECK -o .build/window-tests
     .build/window-tests
 fi

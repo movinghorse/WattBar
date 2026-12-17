@@ -15,7 +15,11 @@ WattBar 在 Mac 菜单栏显示整机耗电和电池充放电功率。点开面�
 
 ## 安装
 
-支持 Apple 芯片 MacBook，目标系统为 macOS 14 或更新版本，已在 M5 Pro 上验证采样。应用界面为简体中文。
+支持 Apple 芯片 MacBook，目标系统为 macOS 14 或更新版本，已在 M5 Pro 上验证采样。默认跟随系统语言，可从主窗口或菜单栏面板的齿轮切换简体中文和 English。选择会保留，系统和 Sparkle 对话框使用系统语言。
+
+### 从旧版升级
+
+1.2.1 及更早版本需要先手动替换一次，或通过下方 Homebrew 命令升级。自 1.3.0 起，直接安装的版本可在齿轮菜单里检查更新、开启每日检查，并选择自动下载安装。检测到 Homebrew 管理时，菜单改为复制升级命令。
 
 ### Homebrew
 
@@ -31,10 +35,10 @@ open -a WattBar
 
 ### 手动下载
 
-从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.2.1 为例，在下载目录执行：
+从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.3.0 为例，在下载目录执行：
 
 ```sh
-shasum -a 256 -c WattBar-1.2.1-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.3.0-arm64.zip.sha256
 ```
 
 校验通过后解压，将 WattBar.app 拖进「应用程序」。
@@ -43,7 +47,7 @@ shasum -a 256 -c WattBar-1.2.1-arm64.zip.sha256
 
 ### 源码构建
 
-需要 Xcode 16 或更新版本及 macOS SDK，无第三方运行时依赖。
+需要 Xcode 16 或更新版本及 macOS SDK，首次构建会下载并校验 [Sparkle](https://sparkle-project.org/) 更新框架。
 
 ```sh
 git clone https://github.com/movinghorse/WattBar.git
@@ -65,7 +69,7 @@ open .build/WattBar.app
 
 通过 IOKit 读取本机 AppleSmartBattery 数据。输入或负载缺失时，尝试使用电池功率或电压与电流的乘积。缺失读数显示为「—」。系统传感器可能慢于采样频率，因此连续几秒的读数可能相同。不同机型提供的字段不同，不能用这些读数鉴定线材或替代外接功率计。
 
-无需账号，不发送数据。曲线只保存在内存中，长时间休眠后重新记录。
+无需账号。检查更新时 Sparkle 会访问 GitHub，验证更新清单和安装包的签名，不上传功率读数。曲线只保存在内存中，长时间休眠后重新记录。
 
 ## 参与开发
 

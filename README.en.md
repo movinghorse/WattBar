@@ -15,7 +15,11 @@ WattBar shows your Mac’s power draw and battery charge or discharge rate in th
 
 ## Installation
 
-For MacBooks with Apple silicon running macOS 14 or later. Sampling has been tested on an M5 Pro MacBook Pro. The app interface is in Simplified Chinese.
+For MacBooks with Apple silicon running macOS 14 or later. Sampling has been tested on an M5 Pro MacBook Pro. Use the gear in either panel to switch between System default, 简体中文 and English. WattBar remembers your choice. macOS and Sparkle dialogs follow the system language.
+
+### Updating
+
+Upgrade from 1.2.1 or earlier once by replacing the app or using Homebrew below. From 1.3.0, direct installs can check for updates from the gear menu, enable daily checks and optionally download and install updates automatically. When WattBar detects a Homebrew install, the menu offers to copy the upgrade command instead.
 
 ### Homebrew
 
@@ -31,10 +35,10 @@ Update with `brew upgrade --cask movinghorse/wattbar/wattbar`. Remove with `brew
 
 ### Manual download
 
-Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.2.1, run this in the download directory:
+Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.3.0, run this in the download directory:
 
 ```sh
-shasum -a 256 -c WattBar-1.2.1-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.3.0-arm64.zip.sha256
 ```
 
 After verification, unzip the archive and drag WattBar.app into Applications.
@@ -43,7 +47,7 @@ After verification, unzip the archive and drag WattBar.app into Applications.
 
 ### Build from source
 
-Requires Xcode 16 or later and the macOS SDK. No third-party runtime dependencies.
+Requires Xcode 16 or later and the macOS SDK. The first build downloads and verifies [Sparkle](https://sparkle-project.org/).
 
 ```sh
 git clone https://github.com/movinghorse/WattBar.git
@@ -57,21 +61,21 @@ open .build/WattBar.app
 
 | Label | Meaning |
 | --- | --- |
-| 协商功率 | Negotiated adapter rating, not live input |
-| 电源输入 | Power reaching the Mac, excluding adapter losses |
-| 整机耗电 | System load, shown in blue |
-| 电池净充电 / 电池放电 | Battery power in green: positive for charging, negative for discharging |
-| 未充放电 | No measurable net battery flow |
+| Adapter | Negotiated adapter rating, not live input |
+| Input | Power reaching the Mac, excluding adapter losses |
+| System load | System load, shown in blue |
+| Net charge / Discharging | Battery power in green: positive for charging, negative for discharging |
+| Battery idle | No measurable net battery flow |
 
-Net battery power is normally input minus system load. Values are rounded separately, so they may differ by 0.1 W. The menu bar shows absolute values with 充 (charging) or 放 (discharging).
+Net battery power is normally input minus system load. Values are rounded separately, so they may differ by 0.1 W. The menu bar shows absolute values with + (charging) or − (discharging) in English.
 
-Use 收起窗口 to hide the window while monitoring continues. Click the Dock icon to reopen it. Choose 退出 to stop monitoring.
+Use Hide to hide the window while monitoring continues. Click the Dock icon to reopen it. Choose Quit to stop monitoring.
 
 ## Data and privacy
 
 WattBar reads local AppleSmartBattery telemetry via IOKit. If input or load is unavailable, it tries the battery power field or voltage times current. Missing values appear as “—”. Sensor updates can be slower than the sampling interval. Available fields vary by hardware. These readings cannot certify a cable or replace an external power meter.
 
-No account or network access is needed. Chart history stays in memory and resets after a long sleep.
+Monitoring works offline without an account. Update checks connect to GitHub through Sparkle, which verifies the feed and archive signatures. Power readings stay on your Mac. Chart history stays in memory and resets after a long sleep.
 
 ## Development
 

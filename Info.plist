@@ -6,7 +6,15 @@
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>WattBar.icns</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
-<key>CFBundleShortVersionString</key><string>1.2.1</string>
-<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.3.0</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string></array>
+<key>SUFeedURL</key><string>https://github.com/movinghorse/WattBar/releases/latest/download/appcast.xml</string>
+<key>SUPublicEDKey</key><string>LlIHLnjygpzKVjlBuVgdm+oJuhVELN3ltNON6G/4g0o=</string>
+<key>SURequireSignedFeed</key><true/>
+<key>SUVerifyUpdateBeforeExtraction</key><true/>
+<key>SUAllowsAutomaticUpdates</key><true/>
+<key>SUEnableSystemProfiling</key><false/>
 <key>LSUIElement</key><false/>
 </dict></plist>
