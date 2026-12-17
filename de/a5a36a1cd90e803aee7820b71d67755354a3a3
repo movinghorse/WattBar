@@ -1,0 +1,23 @@
+README.md
+  s_1d65269fb5e985::t_93898a30b45f33 1,5,7,9-12,14,18-32,34-46,56,58-60,62,66,68,70,72
+Casks/wattbar.rb
+  s_1d65269fb5e985::t_12d506640ababc 1-14
+README.en.md
+  s_1d65269fb5e985::t_93898a30b45f33 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dea5a36a1cd90e803aee7820b71d67755354a3a3",
+  "prompts": {},
+  "sessions": {
+    "s_1d65269fb5e985": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f69e5-e855-7d02-9eb6-e11acca81c3d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
