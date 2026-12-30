@@ -11,3 +11,7 @@
 在 Apple 芯片 Mac 上同步递增 Info.plist 的版本和构建号，运行 `sh package.sh`。仅在持有原始 movinghorse.WattBar 钥匙串密钥的发布机运行 `sh sign-release.sh`。脚本核对公钥、生成并验证签名。不要导出密钥到仓库或为例行更新替换公钥。
 
 用该 ZIP 的 SHA-256 更新 Casks/wattbar.rb。将同一 ZIP、.sha256 和 appcast.xml 一起上传至对应 v版本号 的 GitHub Release，核对后再设为 latest。不要重新压缩；旧客户端依赖 latest/download/appcast.xml。
+
+模拟器启动参数 `--demo` 可显示带标识的模拟充电曲线，仅用于布局检查，真机不包含该模式。
+
+真机验证时，在 Xcode 的 Debug 方案中加入启动参数 `--check-battery`，保持应用在前台至少 30 秒。在控制台核对 `WattBar sample` 的电量、充电状态、低电量模式和样本数，确认样本数递增。移除参数后不再输出。Release 构建不包含该检查。请勿提交个人团队标识、设备标识或描述文件。

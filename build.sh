@@ -17,7 +17,7 @@ done
 iconutil -c icns "$icons" -o "$app/Resources/WattBar.icns"
 swiftc -target "$(uname -m)-apple-macosx14.0" -swift-version 5 -O -module-cache-path .build/modules -parse-as-library \
     -F .build/Sparkle -framework Sparkle -Xlinker -rpath -Xlinker '@executable_path/../Frameworks' \
-    Power.swift Updates.swift WattBar.swift -o "$app/MacOS/WattBar"
+    Language.swift Power.swift Updates.swift WattBar.swift -o "$app/MacOS/WattBar"
 plutil -lint Info.plist
 cp Info.plist "$app/Info.plist"
 cp LICENSE "$app/Resources/LICENSE"

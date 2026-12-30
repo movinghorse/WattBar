@@ -13,6 +13,14 @@ WattBar shows your Mac’s power draw and battery charge or discharge rate in th
 
 **Why does a 90 W adapter show only 31.6 W?** On the right, 90 W is the negotiated rating. The battery is full, so all 31.6 W goes to the system. On the left, an earlier build shows the adapter powering the Mac and charging the battery at the same time.
 
+## iPhone and iPad (source preview)
+
+Requires iOS or iPadOS 17 or later. The layout adapts to the available width. The mobile app shows battery level, charging state, Low Power Mode, a one-hour chart and the change in percentage points over the recorded interval. Live watts and negotiated adapter power are unavailable. Simulators may report no battery data.
+
+The app samples every 30 seconds in the foreground and refreshes on state changes. History stays in memory and resets on missing readings, gaps over 90 seconds or app termination.
+
+Open `WattBar.xcodeproj` in Xcode 16 or later and run WattBar on an iPhone or iPad simulator. For a physical device, choose your Team in Signing & Capabilities and change the bundle identifier if needed. Use `sh build-mobile.sh` for a simulator build or `sh build-mobile.sh iphoneos` for an unsigned device build. Homebrew, ZIP releases and automatic updates below are macOS only.
+
 ## Installation
 
 For MacBooks with Apple silicon running macOS 14 or later. Sampling has been tested on an M5 Pro MacBook Pro. Use the gear in either panel to switch between System default, 简体中文 and English. WattBar remembers your choice. macOS and Sparkle dialogs follow the system language.

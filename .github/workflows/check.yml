@@ -11,3 +11,12 @@ jobs:
         with:
           persist-credentials: false
       - run: sh package.sh
+  mobile:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh build-mobile.sh
+      - run: sh build-mobile.sh iphoneos
