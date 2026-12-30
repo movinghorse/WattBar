@@ -1,0 +1,55 @@
+README.en.md
+  s_8aaaa987941856::t_e1d65a2d5ba018 16-23
+build.sh
+  s_8aaaa987941856::t_e64f212ed193d0 20
+WattBar.xcodeproj/project.pbxproj
+  s_8aaaa987941856::t_89097ba9c0a85c 27-28,44-45
+  s_8aaaa987941856::t_af497b438eb97b 1-26,29-43,46-62
+CONTRIBUTING.md
+  s_8aaaa987941856::t_0d037439babeb7 14-15
+  s_8aaaa987941856::t_ab6cc42a75ca23 16-17
+README.md
+  s_8aaaa987941856::t_e1d65a2d5ba018 16-23
+Tests/BatteryHistoryTests.swift
+  s_8aaaa987941856::t_7315f600e74613 1-29
+build-mobile.sh
+  s_8aaaa987941856::t_fa01d095aa8d4a 1-5,8-10
+  s_8aaaa987941856::t_89097ba9c0a85c 6-7,11
+test.sh
+  s_8aaaa987941856::t_e64f212ed193d0 10
+  s_8aaaa987941856::t_7315f600e74613 14-15
+Mobile/Assets.xcassets/AppIcon.appiconset/Contents.json
+  s_8aaaa987941856::t_e64f212ed193d0 1
+Mobile/Assets.xcassets/Contents.json
+  s_8aaaa987941856::t_e64f212ed193d0 1
+.gitignore
+  s_8aaaa987941856::t_e64f212ed193d0 12-14
+Mobile/WattBarMobile.swift
+  s_8aaaa987941856::t_0d037439babeb7 21-24,29-39,70-72,79,125-126
+  s_8aaaa987941856::t_79b16d8c8e997e 43-48
+  s_8aaaa987941856::t_fa01d095aa8d4a 1-20,25-28,40-42,49-69,73-78,80-124,127-169
+.github/workflows/check.yml
+  s_8aaaa987941856::t_72ab2f30f6749c 14-22
+Mobile/BatteryHistory.swift
+  s_8aaaa987941856::t_e64f212ed193d0 1-29
+Language.swift
+  s_8aaaa987941856::t_e64f212ed193d0 1-13
+CHANGELOG.md
+  s_8aaaa987941856::t_e1d65a2d5ba018 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f6d13de73d849987d26f0ff6570a6dca5be4bdd9",
+  "prompts": {},
+  "sessions": {
+    "s_8aaaa987941856": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2845e-c24d-79d3-94c9-db6b56c229ab",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
