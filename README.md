@@ -43,10 +43,10 @@ open -a WattBar
 
 ### 手动下载
 
-从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.4.0 为例，在下载目录执行：
+从 [Releases](https://github.com/movinghorse/WattBar/releases) 下载 arm64 ZIP 和对应的 .sha256 文件。以 v1.5.0 为例，在下载目录执行：
 
 ```sh
-shasum -a 256 -c WattBar-1.4.0-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.5.0-arm64.zip.sha256
 ```
 
 校验通过后解压，将 WattBar.app 拖进「应用程序」。

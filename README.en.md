@@ -43,10 +43,10 @@ Update with `brew upgrade --cask movinghorse/wattbar/wattbar`. Remove with `brew
 
 ### Manual download
 
-Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.4.0, run this in the download directory:
+Download the arm64 ZIP and matching .sha256 file from [Releases](https://github.com/movinghorse/WattBar/releases). For v1.5.0, run this in the download directory:
 
 ```sh
-shasum -a 256 -c WattBar-1.4.0-arm64.zip.sha256
+shasum -a 256 -c WattBar-1.5.0-arm64.zip.sha256
 ```
 
 After verification, unzip the archive and drag WattBar.app into Applications.
