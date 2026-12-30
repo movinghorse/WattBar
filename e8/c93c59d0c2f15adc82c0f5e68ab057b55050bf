@@ -1,0 +1,27 @@
+README.en.md
+  s_8aaaa987941856::t_e25ce13168de52 46,49
+Info.plist
+  s_8aaaa987941856::t_e25ce13168de52 9-10
+CHANGELOG.md
+  s_8aaaa987941856::t_e25ce13168de52 3
+README.md
+  s_8aaaa987941856::t_e25ce13168de52 46,49
+Casks/wattbar.rb
+  s_8aaaa987941856::t_7a3c3e1b397410 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8c93c59d0c2f15adc82c0f5e68ab057b55050bf",
+  "prompts": {},
+  "sessions": {
+    "s_8aaaa987941856": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2845e-c24d-79d3-94c9-db6b56c229ab",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "movinghorse <movinghorse@hotmail.com>"
+    }
+  }
+}
